@@ -1,33 +1,114 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
 body{
-    margin: 0;
-    padding: 30px;
     background: #fff;
+    font-family: sans-serif;
 }
 
 #gallery{
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
+    width:min(1280px,100%);
+    margin: 40px auto;
+    display:grid;
+grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
     gap: 20px;
-}
-
-/*スマホ*/
-@media(max-width:768px){
-    #gallery{
-        grid-template-columns: repeat(2,1fr);
-        gap: 8px;
-    }
+    padding: 20px;
 }
 
 #gallery img{
     width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
     display: block;
     cursor: pointer;
+    transition: .25s;
 }
 
-#gallery img:hober{
+#gallery img:hover{
     transform: scale(1.03);
 }
 
-#gallery a{
-    display:block;
+/*====モーダル====*/
+
+#modal{
+    position: fixed;
+    inset:0;
+    background: rgba(0, 0, 0, .9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#modal.hidden{
+    display: none;
+}
+
+#modal.content{
+    width: min(70vw.900px0);
+    max-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#modalImage{
+    width: 100%;
+    max-height: 90vh;
+    aspect-ratio: 4/5;
+    object-fit: contain;
+}
+
+/*ボタン*/
+
+#close,
+#prev,
+#next{
+    position: absolute;
+    border: none;
+    background: none;
+    color: white;
+}
+
+#close{
+    top: 25px;
+    right: 35px;
+    font-size: 42px;
+}
+
+#prev{
+    left: 30px;
+    font-size: 50px;
+}
+
+#next{
+    right: 30px;
+    font-size: 50px;
+}
+
+/*スマホ*/
+
+@media(max-width:768px){
+    #gallery{
+grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    padding: 12px;
+    }
+    .modal-content{
+        width: 92vw;
+    }
+
+    #prev,
+    #next{
+        font-size: 36px;
+    }
+
+    #close{
+        font-size: 34px;
+        top: 18px;
+        right: 18px;
+    }
 }
