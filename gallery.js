@@ -42,15 +42,15 @@ let currenIndex=0;
 
 function openModal(index){
     currenIndex=index;
-    modalImage.src=`images/${images[currenIndex]}`
+    modalImage.src=`images/${images[currenIndex]}`;
 modal.classList.remove("hidden");
 }
 
-function closeModal1(){
+function closeModal(){
     modal.classList.add("hidden");
 }
 
-function shownext(){
+function showNext(){
     currenIndex++;
     if (currenIndex >=images.length){
         currenIndex=0;}
@@ -58,6 +58,7 @@ function shownext(){
 }
 
 function showPrev(){
+    currenIndex--;
     if(currenIndex<0){
         currenIndex=images.length-1;
     }
@@ -76,7 +77,7 @@ images.forEach((image,index)=>{
 
 closeBtn.addEventListener("click",closeModal);
 nextBtn.addEventListener("click",showNext);
-prevBtn.addEventListener("clic",chowPrev);
+prevBtn.addEventListener("click",showPrev);
 modal.addEventListener("click",(e)=>{
     if(e.target===modal){
         closeModal();
@@ -116,3 +117,7 @@ modal.addEventListener("touchend",(e)=>{
         showNext();
     }
 });
+
+console.log(closeBtn);
+console.log(prevBtn);
+console.log(nextBtn);
