@@ -8,14 +8,25 @@
      <title>Gallery</title>
      
      <link rel="stylesheet" href="style.css">
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.css">
     </head>
 
     <body>
-    
-    <div id="gallery" class="pswp-gallery"></div>
+   
+    <!--ギャラリー-->>
+    <div id="gallery"></div>
 
-    <script type="module" src="gallery.js"></script>    
-    
+    <!--モーダル-->>
+    <div id="modal" class="hidden">
+        <button id="close">&times;</button>
+        <button id="prev">&#10094;</button>
+        <div class="modal-content">
+            <img id="modalImage">
+        </div>
+
+        <button id="next">&#10095;</button>
+    </div>
+
+    <script src="gallery.js"></script>
+   
     </body>
     </html>
