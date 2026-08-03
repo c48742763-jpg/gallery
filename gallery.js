@@ -1,5 +1,3 @@
-import PhotoSwipeLightbox from"https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe-lightbox.esm.min.js";
-
 const images=[
     "sample1.png",
     "sample2.png",
@@ -32,38 +30,89 @@ const images=[
     "sample30.png",
 ];
 
-const gallery=
-document.getElementById("gallery");
+const gallery=document.getElementById("gallery");
+const modal=document.getElementById("modal");
+const modalImage=document.getElementById("modalImage");
 
-images.forEach((image)=>{
-    const link=
-    document.createElement("a");
-    link.href=`images/${image}`;
-    link.dataset.pswpWidth="1200";
-    link.dataset.pswpHeight="1200";
+const closeBtn=document.getElementById("close");
+const prevBtn=document.getElementById("prev");
+const nextBtn=document.getElementById("next");
 
-    const img=
-document.createElement("img");
+let currenIndex=0;
+
+function openModal(index){
+    currenIndex=index;
+    modalImage.src=`images/${images[currenIndex]}`
+modal.classList.remove("hidden");
+}
+
+function classModal1(){
+    modal.classList.add("hidden");
+}
+
+function shownext(){
+    currenIndex++;
+    if (currenIndex >=images.length){
+        currenIndex=0;}
+    modalImage.src=`images/${images[currenIndex]}`;
+}
+
+function showPrev(){
+    if(currenIndex<0){
+        currenIndex=images.length-1;
+    }
+
+    modalImage.src=`images/${images[currenIndex]};`
+}
+images.forEach((image,index)=>{
+    const img=document.createElement("img");
     img.src=`images/${image}`;
     img.alt=image;
-
-    console.log(link.href);
-
-    link.appendChild(img);
-    gallery.appendChild(link);
+    img.addEventListener("click",()=>{
+        openModal(index);
+    })
+    gallery.appendChild(img);
 });
 
-const lightbox=new
-PhotoSwipeLightbox({
-    gallery:"#gallery",
-    children:"a",
-    pswpModule:()=>import("https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.esm.min.js")
+closeBtn.addEventListener("click",closeModal);
+nextBtn.addEventListener("click",showNext);
+prevBtn.addEventListener("clic",chowPrev);
+modal.addEventListener("click",(e)=>{
+    if(e.target===modal){
+        closeModal();
+    }
 });
 
-lightbox.init();
+document.addEventListener("keybown",(e)=>{
+    if(modal.classList.contains("hidden"))return;
+    if(e.key==="Escape"){
+        closeModal();
+    }
+    if(e.key==="ArrowRight"){
+        showNext();
+    }
+    if(e.key==="ArrowLeft"){
+        showPrev();
+    }
+});
 
-console.log("PhotoSwipe init");
+let touchStartX=0;
+let touchEndx=0;
 
-gallery.addEventListener("click", ()=>{
-    console.log("cliccked")
+modal.addEventListener("touchstart",(e)=>{
+    touchStartX=e.changedTouches[0].clientX;
+});
+
+modal.addEventListener("touchend",(e)=>{
+    touchEndx=e.changedTouches[0].clientX;
+    const distance=touchEndx-touchStartX;
+
+    //右へスワイプ
+    if(distance>50){
+        showPrev();
+    }
+    //左へスワイプ
+    if(distance<-50){
+        showNext();
+    }
 });
