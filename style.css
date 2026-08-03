@@ -1,0 +1,33 @@
+body{
+    margin: 0;
+    padding: 30px;
+    background: #fff;
+}
+
+#gallery{
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 20px;
+}
+
+/*スマホ*/
+@media(max-width:768px){
+    #gallery{
+        grid-template-columns: repeat(2,1fr);
+        gap: 8px;
+    }
+}
+
+#gallery img{
+    width: 100%;
+    display: block;
+    cursor: pointer;
+}
+
+#gallery img:hober{
+    transform: scale(1.03);
+}
+
+#gallery a{
+    display:block;
+}
