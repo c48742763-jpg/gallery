@@ -47,8 +47,8 @@ grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
     display: none;
 }
 
-#modal.content{
-    width: min(70vw.900px0);
+#modal .modal-content{
+    width: min(70vw, 900px);
     max-height: 90vh;
     display: flex;
     justify-content: center;
@@ -71,6 +71,7 @@ grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
     border: none;
     background: none;
     color: white;
+    cursor: pointer;
 }
 
 #close{
