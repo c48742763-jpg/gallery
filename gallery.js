@@ -46,7 +46,7 @@ function openModal(index){
 modal.classList.remove("hidden");
 }
 
-function classModal1(){
+function closeModal1(){
     modal.classList.add("hidden");
 }
 
